@@ -40,7 +40,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 
 FROM gcr.io/distroless/static:nonroot
 LABEL org.opencontainers.image.source="https://github.com/z2665/autoscaler" \
-      org.opencontainers.image.version="1.36.2-p2"
+      org.opencontainers.image.version="1.36.2-p3"
 ARG TARGETARCH
 ARG GOARCH=$TARGETARCH
 COPY --from=builder /workspace/cluster-autoscaler-$GOARCH /cluster-autoscaler
