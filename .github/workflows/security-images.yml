@@ -49,7 +49,8 @@ jobs:
             container=$(docker create --platform "linux/${arch}" "$image")
             docker cp "$container":/cluster-autoscaler "/tmp/cluster-autoscaler-${arch}"
             docker rm "$container" >/dev/null
-            strings "/tmp/cluster-autoscaler-${arch}" | grep -F "${IMAGE_TAG}" >/dev/null
+            expected_version="${IMAGE_TAG#v}"
+            strings "/tmp/cluster-autoscaler-${arch}" | grep -F "$expected_version" >/dev/null
             docker run --rm \
               -v /var/run/docker.sock:/var/run/docker.sock \
               -v "$HOME/.cache:/root/.cache" \
